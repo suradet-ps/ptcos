@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { toMessage, useToasts } from '@/composables/use-toast';
 import { useSmartPtcStore } from '@/stores/useSmartPtcStore';
+import { formatThaiMeetingDate } from './meeting-date';
 
 const store = useSmartPtcStore();
 const route = useRoute();
@@ -67,9 +68,7 @@ function openAgendaExport() {
 }
 
 function formatThaiDate(dateStr: string) {
-  if (!dateStr) return '';
-  const d = new Date(dateStr);
-  return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+  return formatThaiMeetingDate(dateStr, 'long');
 }
 </script>
 

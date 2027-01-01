@@ -39,5 +39,8 @@ jobs:
       - name: Type Checking
         run: bun run type-check
 
+      - name: Test
+        run: bun test
+
       - name: Build Production
         run: bun run build

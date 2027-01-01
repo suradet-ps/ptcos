@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router';
 
 import { toMessage, useToasts } from '@/composables/use-toast';
 import { useSmartPtcStore } from '@/stores/useSmartPtcStore';
+import { formatThaiMeetingDate } from './meeting-date';
 
 const store = useSmartPtcStore();
 const route = useRoute();
@@ -38,11 +39,7 @@ function closeWindow() {
 const meeting = computed(() => meetings.value.find((m) => m.id === meetingId));
 const meetingAgendas = computed(() => store.getAgendasForMeeting(meetingId));
 
-const thaiDate = computed(() => {
-  if (!meeting.value?.date) return '';
-  const d = new Date(meeting.value.date);
-  return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
-});
+const thaiDate = computed(() => formatThaiMeetingDate(meeting.value?.date ?? '', 'long'));
 </script>
 
 <template>

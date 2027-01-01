@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router';
 
 import { toMessage, useToasts } from '@/composables/use-toast';
 import { useSmartPtcStore } from '@/stores/useSmartPtcStore';
+import { formatThaiMeetingDate } from './meeting-date';
 
 const store = useSmartPtcStore();
 const { meetings, loading, error } = storeToRefs(store);
@@ -48,9 +49,7 @@ async function handleCreateMeeting() {
 }
 
 function formatThaiDate(dateStr: string) {
-  if (!dateStr) return '';
-  const d = new Date(dateStr);
-  return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+  return formatThaiMeetingDate(dateStr, 'short');
 }
 </script>
 
